@@ -287,7 +287,62 @@ To https://github.com/malikwaqqas/ai-travel-assistant.git
 
  but the issue is it upload all files including files in .gitignore
 
- The .gitignore rules weren't applied because the files were already tracked by Git before we added .gitignore
+ The .gitignore rules weren not applied because the files were already tracked by Git before we added .gitignore
 
 
 1. Remove Tracked Files That Should Be Ignored
+# Remove cache directories
+git rm -r --cached backend/__pycache__
+git rm -r --cached backend/ai-travel-venv
+git rm -r --cached backend/.env
+git rm -r --cached backend/Terminal_Work
+git rm -r --cached backend/Dockerfile
+git rm -r --cached backend/docker-compose.yml
+git rm -r --cached frontend/__pycache__
+
+# Remove any .pyc files
+find . -name "*.pyc" -delete
+find . -name "__pycache__" -type d -exec rm -rf {} + 2>/dev/null || true
+
+
+Update .gitignore (Add Missing Rules)
+cat >> .gitignore << 'EOF'
+
+# --- Project-specific ---
+backend/Terminal_Work/
+backend/Dockerfile
+docker-compose.yml
+ai-travel-venv/
+backend/ai-travel-venv/
+EOF
+
+ Commit Cleanup
+ git add .
+git commit -m "fix: clean repository - remove cached build/venv files per .gitignore"
+
+# Force push the clean version
+git push origin main --force
+
+
+malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant$ git push origin main --force
+Enumerating objects: 16, done.
+Counting objects: 100% (16/16), done.
+Delta compression using up to 20 threads
+Compressing objects: 100% (11/11), done.
+Writing objects: 100% (11/11), 586.45 KiB | 26.66 MiB/s, done.
+Total 11 (delta 2), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To https://github.com/malikwaqqas/ai-travel-assistant.git
+   09f2c13..33279a2  main -> main
+
+#Verification Commands
+# Check what's currently tracked
+git ls-files | grep -E "(pyc|__pycache__|venv|env|Terminal_Work|Dockerfile|docker-compose.yml)"
+
+# Should return empty - no unwanted files
+malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant$ # Check what's currently tracked
+git ls-files | grep -E "(pyc|__pycache__|venv|env|Terminal_Work|Dockerfile|docker-compose.yml)"
+backend/Dockerfile
+backend/Terminal_Work
+docker-compose.yml
+
