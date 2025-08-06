@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Travel Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>AI Travel Assistant</h1>
+        
+        <div class="form-group">
+            <input type="text" id="destination" placeholder="Where do you want to go?">
+            <input type="date" id="day">
+            <button onclick="generateItinerary()">Generate Itinerary</button>
+        </div>
+        
+        <div id="loading" style="display: none;">Generating your itinerary...</div>
+        
+        <div id="itinerary-result" style="display: none;">
+            <h3>Your Itinerary:</h3>
+            <div id="itinerary-content"></div>
+            <button onclick="saveItinerary()">Save Itinerary</button>
+        </div>
+        
+        <div class="saved-itineraries">
+            <h3>Saved Itineraries</h3>
+            <div id="saved-list"></div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

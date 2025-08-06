@@ -1,0 +1,52 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# --- Virtual environments ---
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+ai-travel-venv/  # Your custom environment — excluded
+
+# --- Environment variables ---
+.env
+.env.local
+.env.*.local
+
+# --- IDE/editor settings ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- OS files ---
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Databases ---
+*.db
+*.sqlite3
+
+# --- Node (JS) ---
+node_modules/
+npm-debug.log*
+
+# --- Build artifacts ---
+dist/
+build/
+*.egg-info/
+
+# --- Custom project files/folders to ignore ---
+/opt/ai-travel-assistant/backend/Terminal_Work
+/opt/ai-travel-assistant/backend/Dockerfile
+/opt/ai-travel-assistant/backend/docker-compose.yml

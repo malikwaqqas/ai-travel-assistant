@@ -1,0 +1,263 @@
+Step 1: Create a Docker Volume
+We’ll create a named volume that Docker manages internally:
+
+malik@IT-VT-Malik-Waqas:~$ docker volume create pgdata
+pgdata
+
+Docker creates a named volume called pgdata, but it doesn't store it directly in your user-visible directories like /home or /opt.
+Location of Docker Volumes
+
+
+On Ubuntu/Linux, Docker stores volumes here:
+
+
+/var/lib/docker/volumes/pgdata/_data/
+
+But this is managed by Docker — you should not modify it manually unless you're sure.
+
+This volume will persist PostgreSQL data at the path /var/lib/postgresql/data inside the container.
+
+
+
+Step 2: Run the PostgreSQL Container
+
+malik@IT-VT-Malik-Waqas:~$ docker run -d \
+  --name postgres-db \
+  -e POSTGRES_USER=north_user \
+  -e POSTGRES_PASSWORD=securepassword \
+  -e POSTGRES_DB=north_ai \
+  -v pgdata:/var/lib/postgresql/data \
+  -p 5432:5432 \
+  postgres:15
+
+
+
+--name postgres-db: name for easy reference
+
+-e POSTGRES_USER: username
+
+-e POSTGRES_PASSWORD: password
+
+-e POSTGRES_DB: default DB created at start
+
+-v pgdata:/var/lib/postgresql/data: persistent Docker-managed volume
+
+-p 5432:5432: expose default PostgreSQL port
+
+postgres:15: image version (you can change to latest)
+
+
+
+
+
+
+malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant$ docker ps
+CONTAINER ID   IMAGE         COMMAND                  CREATED      STATUS         PORTS                                         NAMES
+d10a86f8a67c   postgres:15   "docker-entrypoint.s…"   2 days ago   Up 3 seconds   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp   postgres-db
+malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant$ cd backend/
+malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant/backend$ ls
+app.py  Dockerfile  models.py  requirements.txt
+malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant/backend$ python3 -m veny ai-travel-venv
+/usr/bin/python3: No module named veny
+malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant/backend$ python3 -m venv ai-travel-venv
+malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant/backend$ source ai-travel-venv/bin/
+activate       activate.csh   activate.fish  Activate.ps1   pip            pip3           pip3.10        python         python3        python3.10     
+malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant/backend$ source ai-travel-venv/bin/activate
+(ai-travel-venv) malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant/backend$ which python
+/opt/ai-travel-assistant/backend/ai-travel-venv/bin/python
+(ai-travel-venv) malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant/backend$ pip install -r requirements.txt
+Collecting fastapi==0.104.1
+  Downloading fastapi-0.104.1-py3-none-any.whl (92 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.9/92.9 KB 129.3 kB/s eta 0:00:00
+Collecting uvicorn==0.24.0
+  Downloading uvicorn-0.24.0-py3-none-any.whl (59 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.6/59.6 KB 178.5 kB/s eta 0:00:00
+Collecting sqlalchemy==2.0.23
+  Downloading SQLAlchemy-2.0.23-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 110.5 kB/s eta 0:00:00
+Collecting psycopg2-binary==2.9.9
+  Using cached psycopg2_binary-2.9.9-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.0 MB)
+Collecting groq==0.4.0
+  Downloading groq-0.4.0-py3-none-any.whl (65 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.5/65.5 KB 492.3 kB/s eta 0:00:00
+Collecting python-dotenv==1.0.0
+  Downloading python_dotenv-1.0.0-py3-none-any.whl (19 kB)
+Collecting pydantic==2.5.0
+  Downloading pydantic-2.5.0-py3-none-any.whl (407 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 407.5/407.5 KB 607.5 kB/s eta 0:00:00
+Collecting starlette<0.28.0,>=0.27.0
+  Downloading starlette-0.27.0-py3-none-any.whl (66 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.0/67.0 KB 1.0 MB/s eta 0:00:00
+Collecting typing-extensions>=4.8.0
+  Using cached typing_extensions-4.14.1-py3-none-any.whl (43 kB)
+Collecting anyio<4.0.0,>=3.7.1
+  Downloading anyio-3.7.1-py3-none-any.whl (80 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.9/80.9 KB 763.7 kB/s eta 0:00:00
+Collecting click>=7.0
+  Using cached click-8.2.1-py3-none-any.whl (102 kB)
+Collecting h11>=0.8
+  Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Collecting greenlet!=0.4.17
+  Using cached greenlet-3.2.3-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (582 kB)
+Collecting sniffio
+  Using cached sniffio-1.3.1-py3-none-any.whl (10 kB)
+Collecting distro<2,>=1.7.0
+  Using cached distro-1.9.0-py3-none-any.whl (20 kB)
+Collecting httpx<1,>=0.23.0
+  Using cached httpx-0.28.1-py3-none-any.whl (73 kB)
+Collecting annotated-types>=0.4.0
+  Using cached annotated_types-0.7.0-py3-none-any.whl (13 kB)
+Collecting pydantic-core==2.14.1
+  Downloading pydantic_core-2.14.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 380.6 kB/s eta 0:00:00
+Collecting idna>=2.8
+  Using cached idna-3.10-py3-none-any.whl (70 kB)
+Collecting exceptiongroup
+  Using cached exceptiongroup-1.3.0-py3-none-any.whl (16 kB)
+Collecting httpcore==1.*
+  Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+Collecting certifi
+  Downloading certifi-2025.8.3-py3-none-any.whl (161 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 161.2/161.2 KB 209.5 kB/s eta 0:00:00
+Installing collected packages: typing-extensions, sniffio, python-dotenv, psycopg2-binary, idna, h11, greenlet, distro, click, certifi, annotated-types, uvicorn, sqlalchemy, pydantic-core, httpcore, exceptiongroup, pydantic, anyio, starlette, httpx, groq, fastapi
+Successfully installed annotated-types-0.7.0 anyio-3.7.1 certifi-2025.8.3 click-8.2.1 distro-1.9.0 exceptiongroup-1.3.0 fastapi-0.104.1 greenlet-3.2.3 groq-0.4.0 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.10 psycopg2-binary-2.9.9 pydantic-2.5.0 pydantic-core-2.14.1 python-dotenv-1.0.0 sniffio-1.3.1 sqlalchemy-2.0.23 starlette-0.27.0 typing-extensions-4.14.1 uvicorn-0.24.0
+(ai-travel-venv) malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant/backend$ pip list
+Package           Version
+----------------- --------
+annotated-types   0.7.0
+anyio             3.7.1
+certifi           2025.8.3
+click             8.2.1
+distro            1.9.0
+exceptiongroup    1.3.0
+fastapi           0.104.1
+greenlet          3.2.3
+groq              0.8.0
+h11               0.16.0
+httpcore          1.0.9
+httpx             0.28.1
+idna              3.10
+pip               22.0.2
+psycopg2-binary   2.9.9
+pydantic          2.5.0
+pydantic_core     2.14.1
+python-dotenv     1.0.0
+setuptools        59.6.0
+sniffio           1.3.1
+SQLAlchemy        2.0.23
+starlette         0.27.0
+typing_extensions 4.14.1
+uvicorn           0.24.0
+
+malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant/backend$ python3 -m venv ai-travel-venv
+malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant/backend$ source ai-travel-venv/bin/activate
+(ai-travel-venv) malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant/backend$ which python
+/opt/ai-travel-assistant/backend/ai-travel-venv/bin/python
+
+(ai-travel-venv) malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant/backend$ uvicorn app:app --reload --host 0.0.0.0 --port 8000
+
+
+
+
+malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant/backend$ curl http://localhost:8000/health
+{"status":"healthy","database":"connected"}
+
+malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant/backend$ curl -X POST http://localhost:8000/generate-itinerary \
+  -H "Content-Type: application/json" \
+  -d '{"destination": "Tokyo", "day": "2024-08-15"}'
+{"itinerary":"Here is a simple travel itinerary for Tokyo on 2024-08-15:\n\n**Tokyo Itinerary for 2024-08-15**\n\n* 9:00 AM - 10:30 AM: **Tsukiji Outer Market** - Start the day with a visit to the famous Tsukiji Outer Market, where you can try some of the freshest sushi for breakfast and explore the bustling stalls and shops.\n\n* 11:30 AM - 1:00 PM: **Asakusa Kannon Temple (Senso-ji)** - Head to Asakusa, one of the oldest areas of Tokyo, and visit the iconic Senso-ji Temple, also known as Asakusa Kannon Temple. Explore the colorful Nakamise Shopping Street and take in the stunning views of the temple.\n\n* 2:30 PM - 4:30 PM: **Shibuya Crossing and Shibuya 109** - Take a stroll around the trendy Shibuya area and experience the famous Shibuya Crossing, one of the busiest intersections in the world. Visit Shibuya 109, a iconic shopping mall that's a hub for Tokyo's youth culture.\n\n* 6:00 PM - 8:00 PM: **Tokyo Skytree** - End the day with a visit to Tokyo Skytree, the tallest tower in the world, and enjoy breathtaking views of the city from its observation decks.\n\nThis itinerary provides a great mix of culture, food, and modern Tokyo, and is easily accessible by public transportation. Of course, feel free to adjust based on your personal preferences and interests!"}
+
+malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant/backend$ curl -X POST http://localhost:8000/save-itinerary \
+  -H "Content-Type: application/json" \
+  -d '{"destination": "Tokyo", "day": "2024-08-15", "itinerary": "09:00 - Visit Tokyo Tower\n12:00 - Lunch at local ramen shop"}'
+{"message":"Itinerary saved successfully","id":5}
+
+
+Running Frontend
+(ai-travel-venv) malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant/frontend$ python -m http.server 3001
+Serving HTTP on 0.0.0.0 port 3001 (http://0.0.0.0:3001/) ...
+127.0.0.1 - - [06/Aug/2025 11:45:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [06/Aug/2025 11:45:10] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [06/Aug/2025 11:45:10] "GET /script.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Aug/2025 11:45:10] code 404, message File not found
+127.0.0.1 - - [06/Aug/2025 11:45:10] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [06/Aug/2025 11:47:14] "GET / HTTP/1.1" 304 -
+127.0.0.1 - - [06/Aug/2025 11:47:35] code 404, message File not found
+127.0.0.1 - - [06/Aug/2025 11:47:35] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -
+127.0.0.1 - - [06/Aug/2025 11:49:12] "GET / HTTP/1.1" 304 -
+127.0.0.1 - - [06/Aug/2025 11:49:12] code 404, message File not found
+127.0.0.1 - - [06/Aug/2025 11:49:12] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -
+
+
+
+malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant/backend$ # Check saved data in PostgreSQL
+docker exec -it postgres-db psql -U north_user -d north_ai -c "SELECT * FROM travel_plans ORDER BY created_at DESC LIMIT 5;"
+
+
+*************************
+UPLOADING ON GITHUB:
+*************************
+# Go to project root
+cd /opt/ai-travel-assistant
+
+# Initialize git
+(ai-travel-venv) malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant$ git init
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /opt/ai-travel-assistant/.git/
+
+git init
+git config --global user.name "Your GitHub Username"
+git config --global user.email "your.email@example.com"
+
+# Created file .gitignore
+
+# Add all files
+_________________________________________________________________________________
+(ai-travel-venv) malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant$ git add .
+fatal: detected dubious ownership in repository at '/opt/ai-travel-assistant'
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory /opt/ai-travel-assistant
+
+You're seeing this error because Git is protecting you from potentially unsafe operations when the ownership of the repo directory doesn't match the current user, which is common when:
+
+The project was cloned or copied using sudo, or
+
+You're working in a system folder like /opt/, where root might own some files.
+You can safely allow Git to trust this specific directory by running the command it suggests:
+git config --global --add safe.directory /opt/ai-travel-assistant
+What does this do?
+It adds /opt/ai-travel-assistant to Git’s list of "safe directories", allowing Git to operate even if ownership looks suspicious.
+
+This is especially useful if you're working as a regular user in a directory created by root.
+_________________________________________________________________________________
+
+(ai-travel-venv) malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant$ git config --global --add safe.directory /opt/ai-travel-assistant
+
+(ai-travel-venv) malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant$ git commit -m "feat: initial version 1.0 - AI Travel Assistant with FastAPI backend and vanilla JS frontend"
+On branch master
+
+Initial commit
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.gitignore
+	backend/
+	docker-compose.yml
+	frontend/
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+
+
+
+
