@@ -258,6 +258,36 @@ Untracked files:
 nothing added to commit but untracked files present (use "git add" to track)
 
 
+Means: You ran git commit, but you haven’t added any files to the staging area yet — Git doesn’t know which files you want to commit.
+
+(ai-travel-venv) malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant$ git add .gitignore backend/ frontend/
+(ai-travel-venv) malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant$ git commit -m "feat: initial version 1.0 - AI Travel Assistant with FastAPI backend and vanilla JS frontend"
 
 
 
+ai-travel-venv) malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant$ git remote add origin https://github.com/malikwaqqas/ai-travel-assistant.git
+(ai-travel-venv) malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant$ git branch -M main
+(ai-travel-venv) malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant$ git push -u origin main
+Username for 'https://github.com': malikwaqqas
+Password for 'https://malikwaqqas@github.com': 
+added token in password
+
+
+malik@IT-VT-Malik-Waqas:/opt/ai-travel-assistant$ git push origin main --force
+Enumerating objects: 1786, done.
+Counting objects: 100% (1786/1786), done.
+Delta compression using up to 20 threads
+Compressing objects: 100% (1726/1726), done.
+Writing objects: 100% (1786/1786), 8.07 MiB | 4.36 MiB/s, done.
+Total 1786 (delta 122), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (122/122), done.
+To https://github.com/malikwaqqas/ai-travel-assistant.git
+ + 9ec8017...09f2c13 main -> main (forced update)
+
+
+ but the issue is it upload all files including files in .gitignore
+
+ The .gitignore rules weren't applied because the files were already tracked by Git before we added .gitignore
+
+
+1. Remove Tracked Files That Should Be Ignored

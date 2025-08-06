@@ -47,6 +47,7 @@ build/
 *.egg-info/
 
 # --- Custom project files/folders to ignore ---
-/opt/ai-travel-assistant/backend/Terminal_Work
+/opt/ai-travel-assistant/backend/Terminal_Work/
 /opt/ai-travel-assistant/backend/Dockerfile
 /opt/ai-travel-assistant/backend/docker-compose.yml
+/backend/ai-travel-venv/
